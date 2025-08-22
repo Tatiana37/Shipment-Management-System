@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seagull Logistics Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Modern header with clean white background and subtle shadow */
+        .header {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Professional logo styling with muted blue */
+        .logo i {
+            font-size: 2rem;
+            color: #3b82f6;
+        }
+
+        .logo h1 {
+            color: #0f172a;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Clean tab navigation with subtle styling */
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 32px;
+            background: #ffffff;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .tab-btn:hover {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .tab-btn.active {
+            background: #3b82f6;
+            color: #ffffff;
+            box-shadow: 0 1px 2px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Clean content areas with minimal styling */
+        .tab-content {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        /* Professional stat cards with solid colors and subtle gradients */
+        .stat-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        /* Modern upload area with clean borders */
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 48px;
+            text-align: center;
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+        }
+
+        .upload-area:hover {
+            background: #f1f5f9;
+            border-color: #3b82f6;
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        /* Professional button styling with solid colors */
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            margin: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        /* Clean document list styling */
+        .document-list {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .task-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Clean task columns with minimal styling */
+        .task-column {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 400px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .task-column h3 {
+            color: #0f172a;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #3b82f6;
+            font-weight: 600;
+        }
+
+        .task-item {
+            background: white;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .task-item:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Professional priority badges */
+        .task-priority {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .priority-high { 
+            background: #fef2f2; 
+            color: #dc2626; 
+            border: 1px solid #fecaca;
+        }
+        .priority-medium { 
+            background: #fffbeb; 
+            color: #d97706; 
+            border: 1px solid #fed7aa;
+        }
+        .priority-low { 
+            background: #f0fdf4; 
+            color: #16a34a; 
+            border: 1px solid #bbf7d0;
+        }
+
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* Clean integration cards */
+        .integration-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .integration-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Professional status indicators */
+        .integration-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .status-connected { 
+            background: #f0fdf4; 
+            color: #16a34a; 
+            border: 1px solid #bbf7d0;
+        }
+        .status-pending { 
+            background: #fffbeb; 
+            color: #d97706; 
+            border: 1px solid #fed7aa;
+        }
+        .status-disconnected { 
+            background: #fef2f2; 
+            color: #dc2626; 
+            border: 1px solid #fecaca;
+        }
+
+        .comparison-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .document-preview {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 24px;
+            min-height: 300px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Clean modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 32px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 16px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .close:hover {
+            color: #334155;
+        }
+
+        /* Modern progress bar */
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 4px;
+            height: 6px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #3b82f6;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .comparison-area {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-ship"></i>
+                <h1>Seagull Platform</h1>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin User</span>
+                <i class="fas fa-bell"></i>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="tab-btn" onclick="showTab('documents')">
+                <i class="fas fa-file-alt"></i> Document Processing
+            </button>
+            <button class="tab-btn" onclick="showTab('comparison')">
+                <i class="fas fa-balance-scale"></i> Data Comparison
+            </button>
+            <button class="tab-btn" onclick="showTab('portal')">
+                <i class="fas fa-upload"></i> Client Portal
+            </button>
+            <button class="tab-btn" onclick="showTab('tasks')">
+                <i class="fas fa-tasks"></i> Task Management
+            </button>
+            <button class="tab-btn" onclick="showTab('integrations')">
+                <i class="fas fa-plug"></i> Integrations
+            </button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2 style="margin-bottom: 25px; color: #2d3748;">
+                <i class="fas fa-chart-line"></i> Platform Overview
+            </h2>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <i class="fas fa-file-invoice"></i>
+                    <div class="stat-number">1,247</div>
+                    <div>Documents Processed</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-number">89</div>
+                    <div>Active Clients</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-truck"></i>
+                    <div class="stat-number">156</div>
+                    <div>Active Shipments</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-number">98.5%</div>
+                    <div>Processing Accuracy</div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="margin-bottom: 20px; color: #2d3748;">
+                    <i class="fas fa-clock"></i> Recent Activity
+                </h3>
+                <div class="document-item">
+                    <div>
+                        <strong>Invoice #INV-2024-001</strong>
+                        <div style="color: #718096; font-size: 0.9rem;">Processed automatically from PDF</div>
+                    </div>
+                    <span class="task-priority priority-low">Completed</span>
+                </div>
+                <div class="document-item">
+                    <div>
+                        <strong>Shipping Document #SHP-2024-045</strong>
+                        <div style="color: #718096; font-size: 0.9rem;">Data comparison in progress</div>
+                    </div>
+                    <span class="task-priority priority-medium">Processing</span>
+                </div>
+                <div class="document-item">
+                    <div>
+                        <strong>Client Upload - ABC Logistics</strong>
+                        <div style="color: #718096; font-size: 0.9rem;">New Excel file uploaded</div>
+                    </div>
+                    <span class="task-priority priority-high">Pending Review</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document Processing Tab -->
+        <div id="documents" class="tab-content">
+            <h2 style="margin-bottom: 25px; color: #2d3748;">
+                <i class="fas fa-cogs"></i> Automatic Document Processing
+            </h2>
+            
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Upload Documents for Processing</h3>
+                <p>Drag & drop PDF or Excel files here, or click to browse</p>
+                <input type="file" id="fileInput" style="display: none;" multiple accept=".pdf,.xlsx,.xls" onchange="handleFileUpload(this)">
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                <button class="btn" onclick="processDocuments()">
+                    <i class="fas fa-play"></i> Start Processing
+                </button>
+                <button class="btn btn-secondary" onclick="showTemplates()">
+                    <i class="fas fa-template"></i> Document Templates
+                </button>
+                <button class="btn btn-secondary" onclick="exportResults()">
+                    <i class="fas fa-download"></i> Export Results
+                </button>
+            </div>
+
+            <div class="document-list">
+                <h3 style="margin-bottom: 15px; color: #2d3748;">Processing Queue</h3>
+                <div class="document-item">
+                    <div>
+                        <strong>invoice_batch_01.pdf</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <small style="color: #718096;">Extracting data fields...</small>
+                    </div>
+                    <button class="btn" style="padding: 8px 15px; font-size: 0.9rem;">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                </div>
+                <div class="document-item">
+                    <div>
+                        <strong>shipping_manifest.xlsx</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <small style="color: #38a169;">✓ Processing complete</small>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Comparison Tab -->
+        <div id="comparison" class="tab-content">
+            <h2 style="margin-bottom: 25px; color: #2d3748;">
+                <i class="fas fa-balance-scale"></i> Document Data Comparison
+            </h2>
+            
+            <div style="margin-bottom: 25px;">
+                <button class="btn" onclick="startComparison()">
+                    <i class="fas fa-search"></i> Start New Comparison
+                </button>
+                <button class="btn btn-secondary" onclick="loadComparisonTemplate()">
+                    <i class="fas fa-history"></i> Load Previous Comparison
+                </button>
+            </div>
+
+            <div class="comparison-area">
+                <div class="document-preview">
+                    <h4 style="margin-bottom: 15px; color: #2d3748;">
+                        <i class="fas fa-file-pdf"></i> Document A - Invoice Layout 1
+                    </h4>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <strong>Invoice Number:</strong> INV-2024-001<br>
+                        <strong>Date:</strong> 2024-08-22<br>
+                        <strong>Amount:</strong> $1,250.00<br>
+                        <strong>Client:</strong> ABC Logistics Ltd.
+                    </div>
+                    <button class="btn" style="width: 100%;">
+                        <i class="fas fa-upload"></i> Upload Different Document
+                    </button>
+                </div>
+                
+                <div class="document-preview">
+                    <h4 style="margin-bottom: 15px; color: #2d3748;">
+                        <i class="fas fa-file-excel"></i> Document B - Excel Format
+                    </h4>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <strong>Invoice ID:</strong> INV-2024-001<br>
+                        <strong>Invoice Date:</strong> 22/08/2024<br>
+                        <strong>Total Amount:</strong> 1250.00 USD<br>
+                        <strong>Customer:</strong> ABC Logistics Ltd.
+                    </div>
+                    <button class="btn" style="width: 100%;">
+                        <i class="fas fa-upload"></i> Upload Different Document
+                    </button>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 25px; border-radius: 15px; margin-top: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h4 style="margin-bottom: 15px; color: #2d3748;">
+                    <i class="fas fa-check-double"></i> Comparison Results
+                </h4>
+                <div class="document-item" style="background: #c6f6d5;">
+                    <div>
+                        <strong>Invoice Number/ID:</strong> ✓ Match Found
+                        <div style="color: #38a169; font-size: 0.9rem;">INV-2024-001 = INV-2024-001</div>
+                    </div>
+                    <span class="task-priority priority-low">Verified</span>
+                </div>
+                <div class="document-item" style="background: #feebc8;">
+                    <div>
+                        <strong>Date Format:</strong> ⚠ Format Difference
+                        <div style="color: #dd6b20; font-size: 0.9rem;">2024-08-22 vs 22/08/2024 (same date, different format)</div>
+                    </div>
+                    <span class="task-priority priority-medium">Review</span>
+                </div>
+                <div class="document-item" style="background: #c6f6d5;">
+                    <div>
+                        <strong>Amount:</strong> ✓ Match Found
+                        <div style="color: #38a169; font-size: 0.9rem;">$1,250.00 = 1250.00 USD</div>
+                    </div>
+                    <span class="task-priority priority-low">Verified</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Portal Tab -->
+        <div id="portal" class="tab-content">
+            <h2 style="margin-bottom: 25px; color: #2d3748;">
+                <i class="fas fa-users"></i> Client Portal Management
+            </h2>
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                <button class="btn" onclick="addNewClient()">
+                    <i class="fas fa-user-plus"></i> Add New Client
+                </button>
+                <button class="btn btn-secondary" onclick="managePermissions()">
+                    <i class="fas fa-shield-alt"></i> Manage Permissions
+                </button>
+                <button class="btn btn-secondary" onclick="viewClientActivity()">
+                    <i class="fas fa-chart-bar"></i> View Activity
+                </button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h4 style="margin-bottom: 15px; color: #2d3748;">
+                        <i class="fas fa-building"></i> ABC Logistics Ltd.
+                    </h4>
+                    <p style="color: #718096; margin-bottom: 15px;">Last upload: 2 hours ago</p>
+                    <div style="margin-bottom: 15px;">
+                        <span class="task-priority priority-low">Active</span>
+                        <span class="task-priority priority-medium">15 Documents</span>
+                    </div>
+                    <button class="btn" style="width: 100%; padding: 10px;">
+                        <i class="fas fa-folder-open"></i> View Documents
+                    </button>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h4 style="margin-bottom: 15px; color: #2d3748;">
+                        <i class="fas fa-building"></i> Global Shipping Co.
+                    </h4>
+                    <p style="color: #718096; margin-bottom: 15px;">Last upload: 1 day ago</p>
+                    <div style="margin-bottom: 15px;">
+                        <span class="task-priority priority-low">Active</span>
+                        <span class="task-priority priority-high">8 Documents</span>
+                    </div>
+                    <button class="btn" style="width: 100%; padding: 10px;">
+                        <i class="fas fa-folder-open"></i> View Documents
+                    </button>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h4 style="margin-bottom: 15px; color: #2d3748;">
+                        <i class="fas fa-building"></i> Express Freight Inc.
+                    </h4>
+                    <p style="color: #718096; margin-bottom: 15px;">Last upload: 3 days ago</p>
+                    <div style="margin-bottom: 15px;">
+                        <span class="task-priority priority-medium">Pending</span>
+                        <span class="task-priority priority-low">3 Documents</span>
+                    </div>
+                    <button class="btn" style="width: 100%; padding: 10px;">
+                        <i class="fas fa-folder-open"></i> View Documents
+                    </button>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 25px; border-radius: 15px; margin-top: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h4 style="margin-bottom: 15px; color: #2d3748;">
+                    <i class="fas fa-upload"></i> Recent Client Uploads
+                </h4>
+                <div class="document-item">
+                    <div>
+                        <strong>shipping_manifest_Q3.xlsx</strong>
+                        <div style="color: #718096; font-size: 0.9rem;">ABC Logistics Ltd. • 2 hours ago</div>
+                    </div>
+                    <button class="btn" style="padding: 8px 15px; font-size: 0.9rem;">
+                        <i class="fas fa-eye"></i> Review
+                    </button>
+                </div>
+                <div class="document-item">
+                    <div>
+                        <strong>invoice_batch_august.pdf</strong>
+                        <div style="color: #718096; font-size: 0.9rem;">Global Shipping Co. • 1 day ago</div>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">
+                        <i class="fas fa-check"></i> Processed
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Management Tab -->
+        <div id="tasks" class="tab-content">
+            <h2 style="margin-bottom: 25px; color: #2d3748;">
+                <i class="fas fa-tasks"></i> Task Management Board
+            </h2>
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                <button class="btn" onclick="createNewTask()">
+                    <i class="fas fa-plus"></i> New Task
+                </button>
+                <button class="btn btn-secondary" onclick="filterTasks()">
+                    <i class="fas fa-filter"></i> Filter Tasks
+                </button>
+                <button class="btn btn-secondary" onclick="exportTasks()">
+                    <i class="fas fa-download"></i> Export Board
+                </button>
+            </div>
+
+            <div class="task-board">
+                <div class="task-column">
+                    <h3><i class="fas fa-inbox"></i> To Do (5)</h3>
+                    <div class="task-item" onclick="openTaskModal('task1')">
+                        <h5>Process ABC Logistics Invoice Batch</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Review and validate 15 invoices from client upload</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="task-priority priority-high">High Priority</span>
+                            <small style="color: #a0aec0;">Due: Today</small>
+                        </div>
+                    </div>
+                    <div class="task-item" onclick="openTaskModal('task2')">
+                        <h5>Setup API Integration - ShipCo</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Configure API endpoints for new client integration</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="task-priority priority-medium">Medium</span>
+                            <small style="color: #a0aec0;">Due: Tomorrow</small>
+                        </div>
+                    </div>
+                    <div class="task-item" onclick="openTaskModal('task3')">
+                        <h5>Update Document Templates</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Add new fields for international shipping</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="task-priority priority-low">Low</span>
+                            <small style="color: #a0aec0;">Due: Next Week</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-column">
+                    <h3><i class="fas fa-play"></i> In Progress (3)</h3>
+                    <div class="task-item" onclick="openTaskModal('task4')">
+                        <h5>Data Comparison - Global Freight</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Comparing PDF vs Excel data formats</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                            <span class="task-priority priority-medium">Medium</span>
+                            <small style="color: #a0aec0;">60% Complete</small>
+                        </div>
+                    </div>
+                    <div class="task-item" onclick="openTaskModal('task5')">
+                        <h5>Client Portal Enhancement</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Adding bulk upload functionality</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                            <span class="task-priority priority-high">High Priority</span>
+                            <small style="color: #a0aec0;">80% Complete</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-column">
+                    <h3><i class="fas fa-eye"></i> Review (2)</h3>
+                    <div class="task-item" onclick="openTaskModal('task6')">
+                        <h5>Quality Check - Automated Processing</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Verify accuracy of last batch processing</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="task-priority priority-medium">Medium</span>
+                            <small style="color: #a0aec0;">Ready for Review</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-column">
+                    <h3><i class="fas fa-check"></i> Done (8)</h3>
+                    <div class="task-item" onclick="openTaskModal('task7')">
+                        <h5>Monthly Report Generation</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Generated and sent to all stakeholders</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="task-priority priority-low">Completed</span>
+                            <small style="color: #38a169;">✓ Done</small>
+                        </div>
+                    </div>
+                    <div class="task-item" onclick="openTaskModal('task8')">
+                        <h5>Security Audit</h5>
+                        <p style="color: #718096; font-size: 0.9rem; margin: 8px 0;">Completed security review and updates</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="task-priority priority-low">Completed</span>
+                            <small style="color: #38a169;">✓ Done</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integrations Tab -->
+        <div id="integrations" class="tab-content">
+            <h2 style="margin-bottom: 25px; color: #2d3748;">
+                <i class="fas fa-plug"></i> Platform Integrations
+            </h2>
+            
+            <div style="margin-bottom: 25px;">
+                <button class="btn" onclick="addIntegration()">
+                    <i class="fas fa-plus"></i> Add New Integration
+                </button>
+                <button class="btn btn-secondary" onclick="testConnections()">
+                    <i class="fas fa-wifi"></i> Test All Connections
+                </button>
+                <button class="btn btn-secondary" onclick="viewApiDocs()">
+                    <i class="fas fa-book"></i> API Documentation
+                </button>
+            </div>
+
+            <div class="integration-grid">
+                <div class="integration-card">
+                    <i class="fas fa-ship" style="font-size: 2.5rem; color: #667eea; margin-bottom: 15px;"></i>
+                    <h4>Shipper Platform API</h4>
+                    <p style="color: #718096; margin: 10px 0;">Bidirectional data sync with client shipping systems</p>
+                    <div class="integration-status status-connected">Connected</div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-cog"></i> Configure
+                        </button>
+                        <button class="btn btn-secondary" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-chart-line"></i> Logs
+                        </button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <i class="fas fa-file-pdf" style="font-size: 2.5rem; color: #e53e3e; margin-bottom: 15px;"></i>
+                    <h4>PDF Processing Engine</h4>
+                    <p style="color: #718096; margin: 10px 0;">Advanced OCR and data extraction from PDF documents</p>
+                    <div class="integration-status status-connected">Connected</div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-cog"></i> Configure
+                        </button>
+                        <button class="btn btn-secondary" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-chart-line"></i> Logs
+                        </button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <i class="fas fa-file-excel" style="font-size: 2.5rem; color: #38a169; margin-bottom: 15px;"></i>
+                    <h4>Excel Data Parser</h4>
+                    <p style="color: #718096; margin: 10px 0;">Intelligent parsing of Excel files with various formats</p>
+                    <div class="integration-status status-connected">Connected</div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-cog"></i> Configure
+                        </button>
+                        <button class="btn btn-secondary" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-chart-line"></i> Logs
+                        </button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <i class="fas fa-envelope" style="font-size: 2.5rem; color: #dd6b20; margin-bottom: 15px;"></i>
+                    <h4>Email Notifications</h4>
+                    <p style="color: #718096; margin: 10px 0;">Automated email alerts and document delivery</p>
+                    <div class="integration-status status-pending">Pending Setup</div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-play"></i> Setup
+                        </button>
+                        <button class="btn btn-secondary" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-info"></i> Guide
+                        </button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <i class="fas fa-database" style="font-size: 2.5rem; color: #805ad5; margin-bottom: 15px;"></i>
+                    <h4>External Database</h4>
+                    <p style="color: #718096; margin: 10px 0;">Connect to client databases for real-time data sync</p>
+                    <div class="integration-status status-disconnected">Disconnected</div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-danger" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-exclamation-triangle"></i> Reconnect
+                        </button>
+                        <button class="btn btn-secondary" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-tools"></i> Debug
+                        </button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <i class="fas fa-cloud" style="font-size: 2.5rem; color: #3182ce; margin-bottom: 15px;"></i>
+                    <h4>Cloud Storage</h4>
+                    <p style="color: #718096; margin: 10px 0;">Secure document storage and backup solutions</p>
+                    <div class="integration-status status-connected">Connected</div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-cog"></i> Configure
+                        </button>
+                        <button class="btn btn-secondary" style="margin: 5px; padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-hdd"></i> Storage
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 25px; border-radius: 15px; margin-top: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h4 style="margin-bottom: 15px; color: #2d3748;">
+                    <i class="fas fa-exchange-alt"></i> API Integration Architecture
+                </h4>
+                <div style="background: #f7fafc; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <div style="background: #667eea; color: white; padding: 15px 20px; border-radius: 8px; font-weight: 500;">
+                            Seagull Platform
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-arrow-right" style="color: #667eea;"></i>
+                            <span style="color: #4a5568; font-weight: 500;">API</span>
+                            <i class="fas fa-arrow-left" style="color: #667eea;"></i>
+                        </div>
+                        <div style="background: #764ba2; color: white; padding: 15px 20px; border-radius: 8px; font-weight: 500;">
+                            Shipper Platform
+                        </div>
+                    </div>
+                    <p style="color: #718096; text-align: center; font-size: 0.9rem;">
+                        Bidirectional data transfer with automatic order processing and admin verification
+                    </p>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <button class="btn">
+                        <i class="fas fa-code"></i> View API Endpoints
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-key"></i> Manage API Keys
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-shield-alt"></i> Security Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTaskModal()">&times;</span>
+            <h3 id="modalTaskTitle">Task Details</h3>
+            <div id="modalTaskContent">
+                <!-- Task details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
